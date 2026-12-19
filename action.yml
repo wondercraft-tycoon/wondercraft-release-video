@@ -1,0 +1,64 @@
+name: "Wondercraft Release Video Generator"
+description: "Turn GitHub release notes, PR highlights, or READMEs into timed 30-second launch video storyboards and optional Wondercraft renders."
+author: "Wondercraft"
+branding:
+  icon: "video"
+  color: "green"
+
+inputs:
+  mode:
+    description: "Execution mode: 'dry-run' (default, zero network calls) or 'live' (requires WONDERCRAFT_API_KEY env var and explicit video_model_id or WONDERCRAFT_VIDEO_MODEL_ID)."
+    required: false
+    default: "dry-run"
+  product_name:
+    description: "Product or repository display name used in the launch script."
+    required: false
+    default: ""
+  release_tag:
+    description: "Version or release label (for example v1.2.0)."
+    required: false
+    default: ""
+  release_notes:
+    description: "Release notes markdown text. Falls back to GitHub release event payload or README.md."
+    required: false
+    default: ""
+  aspect_ratio:
+    description: "Target aspect ratio: '16:9' (landscape), '9:16' (vertical social), or '1:1' (square)."
+    required: false
+    default: "16:9"
+  duration_seconds:
+    description: "Storyboard length in seconds (15 to 30)."
+    required: false
+    default: "30"
+  live_clip_duration:
+    description: "Single video clip duration in seconds for live API mode (5 or 8). Capped to protect workspace credits."
+    required: false
+    default: "5"
+  max_credits:
+    description: "Maximum estimated credits for one clip. Zero blocks live requests."
+    required: false
+    default: "0"
+  video_model_id:
+    description: "Explicit Wondercraft video model_id required in live mode (or set WONDERCRAFT_VIDEO_MODEL_ID env var). Check GET /v1/video/models for credit rates first."
+    required: false
+    default: ""
+  output_dir:
+    description: "New folder under an existing parent inside GITHUB_WORKSPACE where storyboard artifacts are written."
+    required: false
+    default: "wondercraft-release-bundle"
+
+outputs:
+  storyboard_path:
+    description: "Path to generated storyboard.json."
+  voiceover_path:
+    description: "Path to generated voiceover.txt."
+  summary_path:
+    description: "Path to generated launch-summary.md."
+  video_job_id:
+    description: "Wondercraft video job ID when mode=live, otherwise empty."
+  video_url:
+    description: "Rendered video URL when mode=live completes, otherwise empty."
+
+runs:
+  using: "node24"
+  main: "src/index.mjs"

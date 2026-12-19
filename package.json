@@ -1,0 +1,21 @@
+{
+  "name": "wondercraft-release-video",
+  "version": "1.0.0",
+  "description": "GitHub Action that turns release notes, PR summaries, or READMEs into 30-second commercial launch video storyboards and Wondercraft renders.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "test": "node --test test/action.test.mjs"
+  },
+  "keywords": [
+    "github-action",
+    "release-notes",
+    "changelog-video",
+    "ai-video",
+    "wondercraft"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
