@@ -1,5 +1,5 @@
 name: "Wondercraft Release Video Generator"
-description: "Turn GitHub release notes, PR highlights, or READMEs into timed 30-second launch video storyboards and optional Wondercraft renders."
+description: "Turn release notes into a 30-second launch video storyboard. Free by default, with one optional paid opening clip."
 author: "Wondercraft"
 branding:
   icon: "video"
