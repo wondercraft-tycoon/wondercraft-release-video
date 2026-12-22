@@ -2,7 +2,7 @@
 
 Put a **30-second launch storyboard** in the GitHub Actions summary when you publish a release. The default run writes a shot list and a narration script locally. No API key or network call is needed by the action.
 
-Live mode can request **one 5 or 8 second opening clip** using your paid Wondercraft API key. You still record the product demo and edit the film. The action doesn't generate a narration track, mix music or assemble an MP4.
+Live mode can request **one 5 or 8 second AI-generated opening clip** using your paid Wondercraft API key. You still record the product demo and edit the film. The action doesn't generate a narration track, mix music or assemble an MP4.
 
 ## Try a release locally
 
@@ -76,7 +76,13 @@ Only use a trusted published release with protected tags and a protected environ
 
 The action submits once and polls up to 12 times. `video_job_id` identifies the job. If `video_url` is empty, check `GET /v1/video/{job_id}` before retrying. Treat the temporary URL as private. Don't print it or upload it to a public artifact. The URL is omitted from the summary and files.
 
+The clip comes from a generative AI model, so it can get details wrong. Watch it before you use it, and don't present it as real footage of your product. Wondercraft's [privacy policy](https://support.wondercraft.ai/articles/5545874471-privacy-policy) and [terms](https://www.wondercraft.ai/terms) cover what you send in live mode.
+
 See [action.yml](./action.yml) for all inputs. Run `npm test` for offline tests, including simulated API responses.
+
+## Report a problem
+
+Tell us about errors or poor results in [Issues](https://github.com/wondercraft-tycoon/wondercraft-release-video/issues). Leave out API keys, video links and private release notes. To report the listing itself, contact [GitHub Support](https://support.github.com).
 
 [Try Wondercraft Studio](https://www.wondercraft.ai/auth/signup?utm_source=github_marketplace&utm_medium=action&utm_campaign=exp_github_action_release_video_dec2026&ref=exp_github_action_release_video_dec2026) with 150 free Studio credits. API access requires a paid plan. [Explore Wondercraft MCP](https://www.wondercraft.ai/mcp?utm_source=github_marketplace&utm_medium=action&utm_campaign=exp_github_action_release_video_dec2026&ref=exp_github_action_release_video_dec2026).
 
