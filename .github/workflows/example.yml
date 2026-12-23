@@ -1,0 +1,20 @@
+name: Example storyboard
+on:
+  push:
+    branches: [release-v1]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Make a storyboard from sample release notes
+        uses: wondercraft-tycoon/wondercraft-release-video@36a079ce28ee92695182d3b18bdde8412049fc2b
+        with:
+          mode: dry-run
+          product_name: Acme Tasks
+          release_tag: v1.0.0
+          release_notes: |
+            - Shared boards for teams
+            - Faster search
